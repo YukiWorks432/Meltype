@@ -1,6 +1,6 @@
 # Mozc / Mozc-UT 辞書データ
 
-Meltype は [Mozc](https://github.com/google/mozc) (BSD-3-Clause) の辞書データや Mozc-UT、`dictionaries/` を元に、`Meltype.Engine` 用の単一辞書 `meltype.dic` を生成して同梱します。
+Meltype は [Mozc](https://github.com/google/mozc) (BSD-3-Clause) の辞書データや Mozc-UT、`dictionaries/` を元に、`MeltCore` 用の単一辞書 `meltype.dic` を生成して同梱します。
 
 | ファイル | 中身 |
 | --- | --- |
@@ -11,6 +11,7 @@ Meltype は [Mozc](https://github.com/google/mozc) (BSD-3-Clause) の辞書デ�
 | `MOZC-UT-NOTICE.txt` | Mozc-UT 辞書のライセンスと帰属表示 |
 | `make-meltype-dictionary.py` | Meltype 辞書の検証・変換用スクリプト |
 | `merge-ut-dictionary.py` | Mozc-UT 辞書の統合用スクリプト |
+| `build-dictionary.py` | Mozc と Mozc-UT の辞書データを取得して `meltype.dic` を作るスクリプト (下の「`meltype.dic` を手元で作る」) |
 | `tests/` | `merge-ut-dictionary.py`・`make-meltype-dictionary.py` のテスト |
 
 ## 組み込まれる辞書
