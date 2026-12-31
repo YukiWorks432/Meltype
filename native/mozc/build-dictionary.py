@@ -11,20 +11,19 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import urllib.request
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = Path.home() / "meltype-dic-sources"
 
 
 def run(*args: str, cwd: Path | None = None) -> None:
     subprocess.run(args, cwd=cwd, check=True)
 
 
-def main() -> int:
-    commit = (ROOT / "native/mozc/MOZC_COMMIT").read_text(encoding="utf-8").strip()
-    mozc_dir = SOURCES / "mozc-data" / commit
+def fetch_sources(sources: Path, commit: str) -> tuple[Path, Path]:
+    mozc_dir = sources / "mozc-data" / commit
     if not (mozc_dir / "src/data/dictionary_oss").is_dir():
         if mozc_dir.exists():
             shutil.rmtree(mozc_dir)
@@ -37,7 +36,7 @@ def main() -> int:
         run("git", "-C", str(mozc_dir), "fetch", "--depth", "1", "origin", commit)
         run("git", "-C", str(mozc_dir), "checkout", "--quiet", "FETCH_HEAD")
 
-    ut_dir = SOURCES / "ut"
+    ut_dir = sources / "ut"
     ut_dir.mkdir(parents=True, exist_ok=True)
     manifest = ROOT / "native/mozc/UT_DICTIONARIES"
     for raw in manifest.read_text(encoding="utf-8").splitlines():
@@ -69,23 +68,31 @@ def main() -> int:
             finally:
                 temporary.unlink(missing_ok=True)
 
+    return mozc_dir, ut_dir
+
+
+def main() -> int:
+    commit = (ROOT / "native/mozc/MOZC_COMMIT").read_text(encoding="utf-8").strip()
     output = ROOT / "native/dictionary/meltype.dic"
     output.parent.mkdir(parents=True, exist_ok=True)
-    run(
-        "dotnet",
-        "run",
-        "-c",
-        "Release",
-        "--project",
-        str(ROOT / "src/Meltype.Core.DevTools"),
-        "--",
-        "--build-dictionary",
-        str(mozc_dir / "src/data"),
-        str(ROOT / "dictionaries"),
-        str(output),
-        str(ut_dir),
-        cwd=ROOT,
-    )
+    # 取得データをホームに残さず、Mozc の commit ごとの蓄積を防ぐ。
+    with TemporaryDirectory(prefix="meltype-dic-") as temporary:
+        mozc_dir, ut_dir = fetch_sources(Path(temporary), commit)
+        run(
+            "dotnet",
+            "run",
+            "-c",
+            "Release",
+            "--project",
+            str(ROOT / "src/Meltype.Core.DevTools"),
+            "--",
+            "--build-dictionary",
+            str(mozc_dir / "src/data"),
+            str(ROOT / "dictionaries"),
+            str(output),
+            str(ut_dir),
+            cwd=ROOT,
+        )
     print(f"Created {output}")
     return 0
 

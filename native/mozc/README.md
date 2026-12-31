@@ -36,4 +36,4 @@ Windows PowerShell:
 py -3 native/mozc/build-dictionary.py
 ```
 
-`native/dictionary/meltype.dic` が生成されます。
+Mozc と Mozc-UT のデータは OS の一時ディレクトリに取得し、スクリプトの終了時に削除します。実行するたびに取得します。`native/dictionary/meltype.dic` が生成されます。
