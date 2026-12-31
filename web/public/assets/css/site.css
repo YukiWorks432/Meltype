@@ -436,8 +436,13 @@ kbd {
    (テーマの --pink などはダークで明るいパステルになり、白い文字が読めない) */
 .milestone {
   padding-block: 10px;
-  background: linear-gradient(110deg, #c9346a 0%, #6c4fb4 50%, #1673b0 100%);
-  color: #fff;
+  background: linear-gradient(
+    110deg,
+    var(--secondary-soft) 0%,
+    var(--tertiary-soft) 50%,
+    var(--primary-soft) 100%
+  );
+  color: var(--ink);
 }
 
 .milestone-inner {
@@ -465,20 +470,15 @@ kbd {
   gap: 6px;
   padding: 4px 16px;
   border-radius: 999px;
-  background: #fff;
-  color: #a52c60;
+  background: var(--card);
+  color: var(--secondary-ink);
   font-family: var(--font-head);
   font-weight: 700;
   text-decoration: none;
 }
 
 .milestone-release:hover {
-  background: #ffdce9;
-  color: #a52c60;
-}
-
-.milestone-release:focus-visible {
-  outline-color: #fff;
+  background: var(--secondary-soft);
 }
 
 .milestone-release b {
@@ -498,6 +498,14 @@ kbd {
   vertical-align: -0.15em;
 }
 
+.milestone-count:first-child {
+  color: var(--secondary-ink);
+}
+
+.milestone-count:nth-child(2) {
+  color: var(--primary-ink);
+}
+
 .milestone-count b {
   font-weight: 900;
   font-size: clamp(1.5rem, 4.5vw, 1.9rem);
@@ -512,11 +520,12 @@ kbd {
   flex: none;
   width: 26px;
   height: 26px;
-  fill: currentColor;
+  color: var(--pink);
   animation: milestone-twinkle 1.8s ease-in-out infinite alternate;
 }
 
 .milestone-spark:last-child {
+  color: var(--sky);
   animation-delay: 0.9s;
 }
 
