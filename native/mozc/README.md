@@ -1,6 +1,6 @@
 # Mozc / Mozc-UT 辞書データ
 
-Meltype は `Meltype.Engine` 用の単一辞書 `meltype.dic` を生成して同梱します。
+Meltype は [Mozc](https://github.com/google/mozc) (BSD-3-Clause) の辞書データや Mozc-UT、`dictionaries/` を元に、`Meltype.Engine` 用の単一辞書 `meltype.dic` を生成して同梱します。
 
 | ファイル | 中身 |
 | --- | --- |
