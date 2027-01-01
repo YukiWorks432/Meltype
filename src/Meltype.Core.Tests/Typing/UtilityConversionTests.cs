@@ -192,8 +192,8 @@ public static class UtilityConversionTests
     [InlineData("4901234567894", "4,901,234,567,894")]
     // 漢数字と同じ 16 桁まで
     [InlineData("1234567890123456", "1,234,567,890,123,456")]
-    public static void GroupedDigits_AreTheLastCandidate(string typed, string grouped) =>
-        Assert.Equal(grouped, KanjiNumberConversion.Candidates(typed)[^1]);
+    public static void GroupedDigits_AreTheFirstCandidate(string typed, string grouped) =>
+        Assert.Equal(grouped, KanjiNumberConversion.Candidates(typed)[0]);
 
     [Theory]
     // 区切る桁が無い

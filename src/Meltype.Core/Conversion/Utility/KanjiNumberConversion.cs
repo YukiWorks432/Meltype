@@ -30,9 +30,12 @@ internal sealed class KanjiNumberConversion : IUtilityConversion
     {
         var half = string.Concat(text.Replace(",", "").Select(c => c is >= '０' and <= '９' ? (char)(c - '０' + '0') : c));
         if (half.Length is 0 or > 16 || !half.All(char.IsAsciiDigit)) return [];
-        var result = new List<string> { string.Concat(half.Select(c => Digits[c - '0'])) };
-        // 先頭が 0 の数字 (001) は位取りしない
         var value = ulong.Parse(half, CultureInfo.InvariantCulture);
+        var result = new List<string>();
+        // 先頭が 0 の数字は番号 (電話番号・郵便番号) なので区切らない。, を打った数は、打った人が区切りを決めている
+        if (value >= 1000 && half[0] != '0' && !text.Contains(',')) result.Add(value.ToString("#,0", CultureInfo.InvariantCulture));
+        result.Add(string.Concat(half.Select(c => Digits[c - '0'])));
+        // 先頭が 0 の数字 (001) は位取りしない
         if (value > 0 && !(half.Length > 1 && half[0] == '0'))
         {
             result.Add(ToKanji(value, Digits, SmallUnits, omitOne: true));
@@ -41,9 +44,6 @@ internal sealed class KanjiNumberConversion : IUtilityConversion
         // 箇条書きの番号 ((1)・（1）)。打った数字はそのまま囲む
         result.Add($"({text})");
         result.Add($"（{text}）");
-        // 電話番号・JAN コード・西暦のように区切らない数も同じ形で打つので、いちばん後ろに出す。
-        // 先頭が 0 の数字は番号 (電話番号・郵便番号) なので区切らない。, を打った数は、打った人が区切りを決めている
-        if (value >= 1000 && half[0] != '0' && !text.Contains(',')) result.Add(value.ToString("#,0", CultureInfo.InvariantCulture));
         return result.Distinct().ToList();
     }
 
